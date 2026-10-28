@@ -1,0 +1,40 @@
+services:
+  my_ningx:
+    image : my_nginx
+    build: nginx
+    ports:
+      - "3000:3000"
+    networks:
+      - inception
+    volumes:
+      - wp_files:/usr/share/wordpress:ro
+      - wp_content:/var/lib/wordpress:ro
+    depends_on:
+      - my_wordpress
+
+  
+  my_wordpress:
+    image: my_wordpress
+    build: wordpress
+    volumes:
+      - wp_files:/usr/share/wordpress
+      - wp_content:/var/lib/wordpress
+    networks:
+      - inception
+  
+  mariadb:
+    image: my_mariadb
+    build: mariadb
+    networks:
+      - inception
+    env_file:
+      - .env
+
+volumes:
+  wp_files:
+  wp_content:
+
+networks:
+  inception:
+    name: inception
+    driver: bridge
