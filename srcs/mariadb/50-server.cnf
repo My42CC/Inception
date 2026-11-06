@@ -14,10 +14,12 @@
 
 user                    = mysql
 pid-file                = /run/mysqld/mysqld.pid
-socket-file             = /run/mysqld/mysqld.sock
+socket					= /run/mysqld/mysqld.sock
 basedir                 = /usr
 port                    = 3306
 init-file               = /mariadb.sql
+innodb_use_native_aio	= 0
+#kernel.io_uring_disabled = 0
 #datadir                = /var/lib/mysql
 #tmpdir                 = /tmp
 
