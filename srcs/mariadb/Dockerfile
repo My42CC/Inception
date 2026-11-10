@@ -10,8 +10,8 @@ COPY 50-server.cnf ./etc/mysql/mariadb.conf.d/50-server.cnf
 
 RUN apt-get update && apt-get install -y gettext-base
 
-COPY init_mariadb.sql /init_mariadb.sql
-RUN chmod 777 /init_mariadb.sql
+COPY mariadb.sql /mariadb.sql
+RUN chmod 777 /mariadb.sql
 
 COPY init_mariadb.sh /init_mariadb.sh
 RUN chmod 777 /init_mariadb.sh

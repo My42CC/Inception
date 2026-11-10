@@ -21,10 +21,16 @@ services:
       - wp_content:/var/lib/wordpress
     networks:
       - inception
+    env_file:
+      - .env
+    depends_on:
+      - mariadb
   
   mariadb:
     image: my_mariadb
     build: mariadb
+    volumes:
+      - db_data:/var/lib/mysql
     networks:
       - inception
     env_file:
@@ -33,6 +39,7 @@ services:
 volumes:
   wp_files:
   wp_content:
+  db_data:
 
 networks:
   inception:
