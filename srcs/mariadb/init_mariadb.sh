@@ -1,33 +1,23 @@
 #!/bin/sh
+set -e
 
-# 1. Assurer les permissions sur les répertoires système
+mkdir -p /run/mysqld
 chown -R mysql:mysql /var/lib/mysql /run/mysqld
 
-# 2. Initialiser la base système si nécessaire
-if [ ! -d "/var/lib/mysql/mysql" ]; then
-    echo "Initialisation du répertoire de données MariaDB..."
-    mysql_install_db --user=mysql --datadir=/var/lib/mysql
-fi
+[ -d /var/lib/mysql/mysql ] || mysql_install_db --user=mysql --datadir=/var/lib/mysql
 
-# 3. Générer le fichier SQL pour l'init-file natif
-envsubst '${MYSQL_DATABASE} ${MYSQL_USER} ${MYSQL_PASSWORD}' \
-    < /mariadb.sql > /mariadb.sql
-chown mysql:mysql /mariadb.sql
-chmod 644 /mariadb.sql
+envsubst '${MYSQL_DATABASE} ${MYSQL_USER} ${MYSQL_PASSWORD}' < /mariadb.sql > /tmp/init.sql
 
-# 4. Lancer MariaDB en tâche de fond pour s'assurer que l'injection fonctionne à 100%
-echo "Démarrage de MariaDB..."
-mysqld_safe --user=mysql --datadir=/var/lib/mysql --syslog=0 &
-
-# 5. Attendre que le socket soit créé
-while [ ! -S /run/mysqld/mysqld.sock ]; do
+mariadbd --user=mysql --datadir=/var/lib/mysql &
+pid=$!
+for i in $(seq 1 30); do
+    mysqladmin ping --silent && break
+    kill -0 "$pid" 2>/dev/null || { echo "mariadbd a planté"; exit 1; }
     sleep 1
 done
 
-# 6. Forcer une ré-injection manuelle au cas où l'init-file automatique a échoué silencieusement
-echo "Application forcée des privilèges utilisateur..."
-mysql -u root < /mariadb.sql
+mysql -u root < /tmp/init.sql
+mysqladmin -u root shutdown
+wait "$pid" || true
 
-# 7. Conserver le conteneur actif au premier plan
-echo "MariaDB est prêt et configuré."
-tail -f /dev/null
+exec mariadbd --user=mysql --datadir=/var/lib/mysql

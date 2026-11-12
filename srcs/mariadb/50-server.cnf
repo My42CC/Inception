@@ -19,7 +19,6 @@ basedir                 = /usr
 datadir					= /var/lib/mysql
 tmpdir					= /tmp
 port                    = 3306
-init-file               = /mariadb.sql
 lc-messages-dir         = /usr/share/mysql
 innodb_use_native_aio	= 0
 #kernel.io_uring_disabled = 0
