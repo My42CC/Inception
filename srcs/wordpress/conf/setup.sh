@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-until mariadb-admin ping -h mariadb -u root -p"${MYSQL_PASSWORD}" --silent; do
+until mariadb -h mariadb -u "${MYSQL_USER}" -p"${MYSQL_PASSWORD}" -e "SELECT 1" >/dev/null 2>&1; do
     sleep 3
 done
 
@@ -30,12 +30,27 @@ if [ ! -f "${CONFIGURED}" ]; then
 	touch "${CONFIGURED}"
 fi
 
-wp core install --allow-root --url="${WP_URL}" \
+until wp db check --allow-root --path=/usr/share/wordpress >/dev/null 2>&1; do
+    echo "Waiting for MariaDB..."
+    sleep 2
+done
+
+wp core install --allow-root \
+	--url="${WP_URL}" \
 	--path=/usr/share/wordpress \
 	--title="${WP_TITLE}" \
 	--admin_user="${WP_ADMIN_USER}" \
 	--admin_password="${WP_ADMIN_PASSWORD}" \
 	--admin_email="${WP_ADMIN_EMAIL}" \
 	--locale="${WP_LANGUAGE}"
+
+if ! wp user get "${WP_USER}" "${WP_USER_EMAIL}" --allow-root --path=/usr/share/wordpress >/dev/null 2>&1 \
+&& ! wp user get "${WP_USER_EMAIL}" --allow-root --path=/usr/share/wordpress >/dev/null 2>&1; then
+	wp user create "${WP_USER}" "${WP_USER_EMAIL}" \
+		--user_pass="${WP_PASSWORD}" \
+		--role=author \
+		--allow-root \
+		--path=/usr/share/wordpress
+fi
 
 exec "$@"
