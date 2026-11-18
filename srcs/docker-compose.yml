@@ -3,7 +3,7 @@ services:
     image : my_nginx
     build: nginx
     ports:
-      - "3000:3000"
+      - "443:443"
     networks:
       - inception
     volumes:
@@ -11,6 +11,8 @@ services:
       - wp_content:/var/lib/wordpress:ro
     depends_on:
       - my_wordpress
+    env_file:
+      - .env
 
   
   my_wordpress:

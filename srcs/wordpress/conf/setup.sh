@@ -35,14 +35,16 @@ until wp db check --allow-root --path=/usr/share/wordpress >/dev/null 2>&1; do
     sleep 2
 done
 
-wp core install --allow-root \
-	--url="${WP_URL}" \
-	--path=/usr/share/wordpress \
-	--title="${WP_TITLE}" \
-	--admin_user="${WP_ADMIN_USER}" \
-	--admin_password="${WP_ADMIN_PASSWORD}" \
-	--admin_email="${WP_ADMIN_EMAIL}" \
-	--locale="${WP_LANGUAGE}"
+if ! wp core is-installed --allow-root --path=/usr/share/wordpress; then
+	wp core install --allow-root \
+		--url="${WP_URL}" \
+		--path=/usr/share/wordpress \
+		--title="${WP_TITLE}" \
+		--admin_user="${WP_ADMIN_USER}" \
+		--admin_password="${WP_ADMIN_PASSWORD}" \
+		--admin_email="${WP_ADMIN_EMAIL}" \
+		--locale="${WP_LANGUAGE}"
+fi
 
 if ! wp user get "${WP_USER}" "${WP_USER_EMAIL}" --allow-root --path=/usr/share/wordpress >/dev/null 2>&1 \
 && ! wp user get "${WP_USER_EMAIL}" --allow-root --path=/usr/share/wordpress >/dev/null 2>&1; then
