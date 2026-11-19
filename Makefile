@@ -1,26 +1,23 @@
-CXX = c++
-CFLAGS = -Wall -Wextra -Werror -std=c++98
-NAME = btc
+all : up
 
-SRCS =  main.cpp \
-		BitcoinExchange.cpp
+up:
+	@docker compose -f ./srcs/docker-compose.yml up --build -d
 
-OBJTS = ${SRCS:.cpp=.o}
+down:
+	@docker compose -f ./srcs/docker-compose.yml down -v
 
-%.o : %.cpp
-	${CXX} ${CFLAGS} -c $< -o $@
+stop:
+	@docker compose -f ./srcs/docker-compose.yml stop
 
-all : ${NAME}
+start:
+	@docker compose -f ./srcs/docker-compose.yml start
 
-${NAME} : ${OBJTS}
-	${CXX} ${CFLAGS} ${OBJTS} -o ${NAME}
+status:
+	@docker compose -f ./srcs/docker-compose.yml ps
 
-clean :
-	rm -rf ${OBJTS}
+status_all:
+	@docker compose -f ./srcs/docker-compose.yml ps -all
 
-fclean : clean
-	rm -rf ${NAME}
+re: down up
 
-re : fclean all
-
-.PHONY : all fclean clean re
+.PHONY: up down stop start status status_all re
