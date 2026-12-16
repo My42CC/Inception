@@ -12,7 +12,7 @@ services:
     depends_on:
       - my_wordpress
     env_file:
-      - .env
+      - .env.exemple
 
   
   my_wordpress:
@@ -24,7 +24,7 @@ services:
     networks:
       - inception
     env_file:
-      - .env
+      - .env.exemple
     depends_on:
       - mariadb
   
@@ -36,7 +36,7 @@ services:
     networks:
       - inception
     env_file:
-      - .env
+      - .env.exemple
 
 volumes:
   wp_files:
