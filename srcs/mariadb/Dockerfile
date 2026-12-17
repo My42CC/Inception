@@ -1,7 +1,6 @@
 FROM debian:12
 
-RUN apt-get update
-RUN apt-get install mariadb-server -y && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install mariadb-server -y && rm -rf /var/lib/apt/lists/*
 
 COPY 50-server.cnf ./etc/mysql/mariadb.conf.d/50-server.cnf
 
