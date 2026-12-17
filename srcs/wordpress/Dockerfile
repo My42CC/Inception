@@ -16,7 +16,6 @@ RUN mv wp-cli.phar /usr/local/bin/wp;
 RUN chown -R www-data:www-data /usr/share/wordpress /var/lib/wordpress /run/php
 
 COPY /conf/www.conf ./etc/php/8.2/fpm/pool.d/www.conf
-COPY /conf/config-login.php /etc/wordpress/config-login.php
 
 COPY conf/setup.sh /usr/local/bin/setup.sh
 RUN chmod +x /usr/local/bin/setup.sh
