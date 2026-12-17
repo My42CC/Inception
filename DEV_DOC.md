@@ -10,7 +10,7 @@ When the file is open, add :
 
     127.0.0.1 afons.42.fr
 
-It will allow to redirige request at this IP to this adress.
+It will allow redirection requests from this IP to this address.
 
 When all of this is setup, you can create a .env with : 
  - MYSQL_DATABASE
@@ -50,12 +50,12 @@ To stop all dockers:
     docker compose -f ./srcs/docker-compose.yml stop
 
 ## Start and stop just one container
-To start just one container (you must to be in the right folder):
+To start just one container (you must be in the right folder):
 
     docker build -t [name] .
     docker run -d -p [port] [name]
 
-To stop just one container (you must to be in the right folder):
+To stop just one container (you must be in the right folder):
 
     docker stop [name]
 
@@ -69,11 +69,10 @@ For whole volumes:
     docker compose down -v
 
 ## Check status of containers
-To see which one are running:
-
+To see which one is running:
     docker ps
 
-To see status of all containers:
+To see the status of all containers:
 
     dockers ps -a
 
@@ -89,5 +88,5 @@ Or if you are with my Makefile:
 
 # Identify where the project data is stored and how it persists.
 
-Data are stored in /home/afons/data. Each container has its folder where its data are stored.
-It persists thanks to those folders that are not removed when the docker stops.
+Data is stored in /home/afons/data. Each container has its folder where its data is stored.
+It persists thanks to those folders that are not removed when Docker stops.
