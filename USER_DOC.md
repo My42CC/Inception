@@ -1,4 +1,6 @@
 # Understand what services are provided by the stack.
+On this website, you can comments and posts. You can also read some articles.
+Here, your data are stored with mariadb.
 
 # Start and stop the project.
 <u>In order to start the project</u> :
@@ -27,6 +29,7 @@ Now, you are on the website. In order to access the administration panel:
 and login with your admin login and password.
 
 # Locate and manage credentials.
+You can modify your profile, top right with your settings. [???]
 
 # Check that the services are running correctly.
 Open a terminal and write:
