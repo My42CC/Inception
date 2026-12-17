@@ -1,6 +1,6 @@
 services:
-  my_ningx:
-    image : my_nginx
+  ningx:
+    image : nginx
     build: nginx
     ports:
       - "443:443"
@@ -10,13 +10,13 @@ services:
       - wp_files:/usr/share/wordpress:ro
       - wp_content:/var/lib/wordpress:ro
     depends_on:
-      - my_wordpress
+      - wordpress
     env_file:
       - .env.exemple
 
   
-  my_wordpress:
-    image: my_wordpress
+  wordpress:
+    image: wordpress
     build: wordpress
     volumes:
       - wp_files:/usr/share/wordpress
@@ -29,7 +29,7 @@ services:
       - mariadb
   
   mariadb:
-    image: my_mariadb
+    image: mariadb
     build: mariadb
     volumes:
       - db_data:/var/lib/mysql
