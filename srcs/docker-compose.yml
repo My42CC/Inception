@@ -1,5 +1,5 @@
 services:
-  ningx:
+  nginx:
     image : nginx
     build: nginx
     ports:
